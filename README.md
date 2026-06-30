@@ -1,4 +1,6 @@
 # What is this?
+Raw output from ghostty in raw_output/screen.txt
+
 AI benchmark.
 Model: ChatGPT 5.5
 
