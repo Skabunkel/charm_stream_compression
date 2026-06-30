@@ -1,4 +1,7 @@
-use charm_stream_compression::{decompress_deflate, decompress_gzip, decompress_zlib};
+use charm_stream_compression::{
+    compress_deflate, compress_gzip, compress_zlib, decompress_deflate, decompress_gzip,
+    decompress_zlib,
+};
 
 struct Fixture {
     plain: &'static [u8],
@@ -61,5 +64,38 @@ fn decodes_python_gzip_fixtures() {
         decompress_gzip(&mut compressed, &mut output).unwrap();
 
         assert_eq!(output, fixture.plain);
+    }
+}
+
+#[test]
+fn raw_deflate_compression_matches_python_fixture_bytes() {
+    for fixture in FIXTURES {
+        let mut compressed = Vec::new();
+
+        compress_deflate(fixture.plain, &mut compressed).unwrap();
+
+        assert_eq!(compressed, fixture.deflate);
+    }
+}
+
+#[test]
+fn zlib_compression_matches_python_fixture_bytes() {
+    for fixture in FIXTURES {
+        let mut compressed = Vec::new();
+
+        compress_zlib(fixture.plain, &mut compressed).unwrap();
+
+        assert_eq!(compressed, fixture.zlib);
+    }
+}
+
+#[test]
+fn gzip_compression_matches_python_fixture_bytes() {
+    for fixture in FIXTURES {
+        let mut compressed = Vec::new();
+
+        compress_gzip(fixture.plain, &mut compressed).unwrap();
+
+        assert_eq!(compressed, fixture.gzip);
     }
 }
