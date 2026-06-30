@@ -51,9 +51,9 @@
 │ Turn any folder of files into a navigable knowledge graph with community detection, an honest audit trail, and three outputs: interactive HTML, GraphRAG-ready │
 │ JSON, and a plain-language GRAPH_REPORT.md.                                                                                                                    │
 │                                                                                                                                                                │
-│ … 661 more lines ⟨Ctrl+O: Expand⟩                                                                                                                              │
+│ … 661 more lines ⟨Ctrl+O: Expand⟩                                                                                                                               │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ ⟨Resolved path: /home/<redacted>/.claude/skills/graphify/SKILL.md⟩                                                                                                   │
+│ ⟨Resolved path: /home/<redacted>/.claude/skills/graphify/SKILL.md⟩                                                                                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
  Exploring implementation options
@@ -75,7 +75,7 @@
  Evaluating Huffman decoding
 
  I’m looking at Huffman decoding and realizing that I need a simple linear table for codes, lengths, and symbols. I wonder if I need to reverse bits as well.
- Deflate reads the codes from least significant bit first, and canonical codes might be bit-reversed for transmission. I think I need to build a function to
+ Deflate reads the codes from least significant bit first, and cano<redacted>al codes might be bit-reversed for transmission. I think I need to build a function to
  insert the reversed bits based on the given code and length. Let's move forward with that!
 
 ╭───  Todo 9 tasks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -97,7 +97,7 @@
 │   4 const LENGTH_BASE: [usize; 29] = [                                                                                                                         │
 │   5     3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83,                                                                       │
 │   6     99, 115, 131, 163, 195, 227, 258,                                                                                                                      │
-│ … 538 more lines ⟨Ctrl+O: Expand⟩                                                                                                                              │
+│ … 538 more lines ⟨Ctrl+O: Expand⟩                                                                                                                               │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
   Grep: code_len_tree.decode|last_symbol 3 matches · 1 file · in src/lib.rs
@@ -161,12 +161,12 @@
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo check                                                                                                                                                  │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                             │
+│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                       │
 │ help: Check that the patched package version and available features are compatible                                                                             │
 │       with the dependency requirements. If the patch has a different version from                                                                              │
 │       what is locked in the Cargo.lock file, run `cargo update` to use the new                                                                                 │
 │       version. This may also occur with an optional dependency that is not enabled.                                                                            │
-│ ⟨Wall: 0.34s | Timeout: 120s | Artifact: 1⟩                                                                                                                    │
+│ ⟨Wall: 0.34s | Timeout: 120s | Artifact: 1⟩                                                                                                                     │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭───  • Generate vectors · (102ms) ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -366,12 +366,12 @@
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo check                                                                                                                                                  │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                             │
+│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                       │
 │ help: Check that the patched package version and available features are compatible                                                                             │
 │       with the dependency requirements. If the patch has a different version from                                                                              │
 │       what is locked in the Cargo.lock file, run `cargo update` to use the new                                                                                 │
 │       version. This may also occur with an optional dependency that is not enabled.                                                                            │
-│ ⟨Wall: 0.34s | Timeout: 120s | Artifact: 1⟩                                                                                                                    │
+│ ⟨Wall: 0.34s | Timeout: 120s | Artifact: 1⟩                                                                                                                     │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭───  • Generate vectors · (102ms) ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1157,19 +1157,19 @@
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo check                                                                                                                                                  │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                             │
+│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                       │
 │ help: Check that the patched package version and available features are compatible                                                                             │
 │       with the dependency requirements. If the patch has a different version from                                                                              │
 │       what is locked in the Cargo.lock file, run `cargo update` to use the new                                                                                 │
 │       version. This may also occur with an optional dependency that is not enabled.                                                                            │
-│ ⟨Wall: 0.16s | Timeout: 120s | Artifact: 21⟩                                                                                                                   │
+│ ⟨Wall: 0.16s | Timeout: 120s | Artifact: 21⟩                                                                                                                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo fmt                                                                                                                                                    │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ (no output)                                                                                                                                                    │
-│ ⟨Wall: 0.07s | Timeout: 120s⟩                                                                                                                                  │
+│ ⟨Wall: 0.07s | Timeout: 120s⟩                                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1613,8 +1613,8 @@
 │ $ cargo clippy                                                                                                                                                 │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ clippy: clippy::needless_range_loop — src/deflate.rs:262:21  the loop variable `bits` is only used to index `counts`                                           │
-│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                    │
-│ ⟨Wall: 0.19s | Timeout: 120s | Artifact: 29⟩                                                                                                                   │
+│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                              │
+│ ⟨Wall: 0.19s | Timeout: 120s | Artifact: 29⟩                                                                                                                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
   Read src/deflate.rs:250-270
@@ -1641,8 +1641,8 @@
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo clippy                                                                                                                                                 │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                    │
-│ ⟨Wall: 0.15s | Timeout: 120s | Artifact: 31⟩                                                                                                                   │
+│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                              │
+│ ⟨Wall: 0.15s | Timeout: 120s | Artifact: 31⟩                                                                                                                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
  Considering Clippy Fixes
@@ -1655,14 +1655,14 @@
 │ $ cargo fmt                                                                                                                                                    │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ (no output)                                                                                                                                                    │
-│ ⟨Wall: 0.07s | Timeout: 120s⟩                                                                                                                                  │
+│ ⟨Wall: 0.07s | Timeout: 120s⟩                                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo test                                                                                                                                                   │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ cargo test: 23 passed (7 suites, 0.00s)                                                                                                                        │
-│ ⟨Wall: 0.28s | Timeout: 120s | Artifact: 34⟩                                                                                                                   │
+│ ⟨Wall: 0.28s | Timeout: 120s | Artifact: 34⟩                                                                                                                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
  Done.
@@ -1737,28 +1737,28 @@
 │   4     compress_deflate, compress_gzip, compress_zlib, decompress_deflate, decompress_gzip,                                                                   │
 │   5     decompress_zlib,                                                                                                                                       │
 │   6 };                                                                                                                                                         │
-│ … 150 more lines ⟨Ctrl+O: Expand⟩                                                                                                                              │
+│ … 150 more lines ⟨Ctrl+O: Expand⟩                                                                                                                               │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo fmt                                                                                                                                                    │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ (no output)                                                                                                                                                    │
-│ ⟨Wall: 0.07s | Timeout: 120s⟩                                                                                                                                  │
+│ ⟨Wall: 0.07s | Timeout: 120s⟩                                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo test                                                                                                                                                   │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ cargo test: 29 passed (8 suites, 0.00s)                                                                                                                        │
-│ ⟨Wall: 0.30s | Timeout: 120s | Artifact: 37⟩                                                                                                                   │
+│ ⟨Wall: 0.30s | Timeout: 120s | Artifact: 37⟩                                                                                                                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo clippy                                                                                                                                                 │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                    │
-│ ⟨Wall: 0.09s | Timeout: 120s | Artifact: 39⟩                                                                                                                   │
+│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                              │
+│ ⟨Wall: 0.09s | Timeout: 120s | Artifact: 39⟩                                                                                                                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭───  Todo 5 tasks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1873,21 +1873,21 @@
 │ $ cargo fmt                                                                                                                                                    │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ (no output)                                                                                                                                                    │
-│ ⟨Wall: 0.07s | Timeout: 120s⟩                                                                                                                                  │
+│ ⟨Wall: 0.07s | Timeout: 120s⟩                                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo test                                                                                                                                                   │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ cargo test: 26 passed (8 suites, 0.00s)                                                                                                                        │
-│ ⟨Wall: 0.22s | Timeout: 120s | Artifact: 43⟩                                                                                                                   │
+│ ⟨Wall: 0.22s | Timeout: 120s | Artifact: 43⟩                                                                                                                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo clippy                                                                                                                                                 │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                    │
-│ ⟨Wall: 0.09s | Timeout: 120s | Artifact: 45⟩                                                                                                                   │
+│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                              │
+│ ⟨Wall: 0.09s | Timeout: 120s | Artifact: 45⟩                                                                                                                    │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭───  Todo 6 tasks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -1959,7 +1959,7 @@
 │   4 //! All public APIs write into caller-owned output buffers instead of returning newly allocated                                                            │
 │   5 //! vectors. Compression currently emits valid stored DEFLATE blocks; decompression handles stored,                                                        │
 │   6 //! fixed-Huffman, and dynamic-Huffman DEFLATE streams.                                                                                                    │
-│ … 32 more lines ⟨Ctrl+O: Expand⟩                                                                                                                               │
+│ … 32 more lines ⟨Ctrl+O: Expand⟩                                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
 ╭───  Edit:  src/deflate.rs ⟨+26/-2⟩ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -2104,12 +2104,12 @@
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ RUSTDOCFLAGS="-D warnings" cargo doc --no-deps                                                                                                               │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                             │
+│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                       │
 │ help: Check that the patched package version and available features are compatible                                                                             │
 │       with the dependency requirements. If the patch has a different version from                                                                              │
 │       what is locked in the Cargo.lock file, run `cargo update` to use the new                                                                                 │
 │       version. This may also occur with an optional dependency that is not enabled.                                                                            │
-│    Generated /home/<redacted>/proj/rust/charm/target/doc/charm/index.html                                                                                            │
+│    Generated /home/<redacted>/proj/rust/charm/target/doc/charm/index.html                                                                                      │
 │ ⟨Wall: 0.30s | Timeout: 120s | Artifact: 48⟩                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
@@ -2373,7 +2373,7 @@
 │ $ cargo clippy                                                                                                                                                 │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ clippy: unexpected_cfgs — src/lib.rs:39:7  unexpected `cfg` condition name: `kani`                                                                             │
-│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                    │
+│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                              │
 │ ⟨Wall: 0.19s | Timeout: 120s | Artifact: 58⟩                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
@@ -2562,7 +2562,7 @@
 │ $ cargo clippy                                                                                                                                                 │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ clippy: unexpected_cfgs — src/lib.rs:39:7  unexpected `cfg` condition name: `kani`                                                                             │
-│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                    │
+│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                              │
 │ ⟨Wall: 0.19s | Timeout: 120s | Artifact: 58⟩                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
@@ -2587,7 +2587,7 @@
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo clippy                                                                                                                                                 │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                    │
+│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                              │
 │ ⟨Wall: 0.20s | Timeout: 120s | Artifact: 60⟩                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
@@ -3020,7 +3020,7 @@
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo clippy                                                                                                                                                 │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                    │
+│ clippy warning:   patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                              │
 │ ⟨Wall: 0.22s | Timeout: 120s | Artifact: 73⟩                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
@@ -3243,7 +3243,7 @@
 │ -35│/// space for the stored blocks.                                                                                                                           │
 │ +54│/// Returns [`CompressionError`] if zlib rejects the stream setup, if the input is too large for one                                                       │
 │ +55│/// zlib call, or if the destination buffer cannot reserve enough space for the compressed stream.                                                         │
-│… (2 more hunks, 110 more lines) ⟨Ctrl+O: Expand⟩                                                                                                               │
+│… (2 more hunks, 110 more lines) ⟨Ctrl+O: Expand⟩                                                                                                                │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
   Read (2)
@@ -3404,7 +3404,7 @@
 │…                                                                                                                                                               │
 │  44│}                                                                                                                                                          │
 │  45│                                                                                                                                                           │
-│… (4 more hunks, 41 more lines) ⟨Ctrl+O: Expand⟩                                                                                                                │
+│… (4 more hunks, 41 more lines) ⟨Ctrl+O: Expand⟩                                                                                                                 │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
   Read src/gzip.rs:1-60
@@ -3451,7 +3451,7 @@
 │…                                                                                                                                                               │
 │  45│}                                                                                                                                                          │
 │  46│                                                                                                                                                           │
-│… (4 more hunks, 36 more lines) ⟨Ctrl+O: Expand⟩                                                                                                                │
+│… (4 more hunks, 36 more lines) ⟨Ctrl+O: Expand⟩                                                                                                                 │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
  Exploring documentation needs
@@ -3471,7 +3471,7 @@
  I’m using level 0 only where an existing unit test asserts the stored-block bytes, and level 6 where the fixture target was generated by Python level 6.
 
 ╭───  • Update compression levels · (8ms) ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ … 6 earlier lines ⟨Ctrl+O: Expand⟩                                                                                                                             │
+│ … 6 earlier lines ⟨Ctrl+O: Expand⟩                                                                                                                              │
 │     ],                                                                                                                                                         │
 │     'tests/deflate.rs': [                                                                                                                                      │
 │         ('deflate::compress_deflate(&mut input, &mut compressed).unwrap()', 'deflate::compress_deflate(&mut input, &mut compressed, 0).unwrap()'),             │
@@ -3515,7 +3515,7 @@
 │ test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s                                                              │
 │                                                                                                                                                                │
 │ error: test failed, to rerun pass `--test gzip`                                                                                                                │
-│ ⟨Wall: 0.35s | Timeout: 120s | Artifact: 80 | Exit: 101⟩                                                                                                       │
+│ ⟨Wall: 0.35s | Timeout: 120s | Artifact: 80 | Exit: 101⟩                                                                                                        │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
  Updating test settings
@@ -3548,8 +3548,8 @@
 │                                                                                                                                                                │
 │ error: test failed, to rerun pass `--test known_implementations`                                                                                               │
 │ [raw output: artifact://82]                                                                                                                                    │
-│ ⟨Wall: 0.11s | Timeout: 120s | Artifact: 83 | Exit: 101⟩                                                                                                       │
-│ ⟨Showing lines 15-36 of 36 (50.0KB limit). Read artifact://81 for full output⟩                                                                                 │
+│ ⟨Wall: 0.11s | Timeout: 120s | Artifact: 83 | Exit: 101⟩                                                                                                        │
+│ ⟨Showing lines 15-36 of 36 (50.0KB limit). Read artifact://81 for full output⟩                                                                                  │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
  Considering compression implementation
@@ -3648,7 +3648,7 @@
 │ $ cargo fmt                                                                                                                                                    │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │ (no output)                                                                                                                                                    │
-│ ⟨Wall: 0.09s | Timeout: 120s⟩                                                                                                                                  │
+│ ⟨Wall: 0.09s | Timeout: 120s⟩                                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
  Ensuring compilation accuracy
@@ -3660,12 +3660,12 @@
 ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ $ cargo check                                                                                                                                                  │
 ├─── Output ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                             │
+│ warning: patch `creusot-std v0.13.0-dev (/home/<redacted>/proj/tmp/creusot/creusot-std)` was not used in the crate graph                                       │
 │ help: Check that the patched package version and available features are compatible                                                                             │
 │       with the dependency requirements. If the patch has a different version from                                                                              │
 │       what is locked in the Cargo.lock file, run `cargo update` to use the new                                                                                 │
 │       version. This may also occur with an optional dependency that is not enabled.                                                                            │
-│ ⟨Wall: 0.13s | Timeout: 120s | Artifact: 108⟩                                                                                                                  │
+│ ⟨Wall: 0.13s | Timeout: 120s | Artifact: 108⟩                                                                                                                   │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 
  You’re right. I replaced the round-trip tests with exact compression-to-fixture comparisons.
