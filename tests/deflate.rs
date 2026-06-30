@@ -1,4 +1,4 @@
-use charm_stream_compression::deflate;
+use compression_bench::deflate;
 
 #[test]
 fn compress_empty_as_single_final_stored_block() {
@@ -78,10 +78,7 @@ fn rejects_bad_stored_block_ones_complement() {
 
     let error = deflate::decompress_deflate(&mut compressed, &mut output).unwrap_err();
 
-    assert_eq!(
-        error,
-        charm_stream_compression::DecompressionError::InvalidData
-    );
+    assert_eq!(error, compression_bench::DecompressionError::InvalidData);
     assert_eq!(
         compressed,
         vec![1, 5, 0, 5, 0, b'h', b'e', b'l', b'l', b'o']

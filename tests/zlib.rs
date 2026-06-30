@@ -1,4 +1,4 @@
-use charm_stream_compression::{DecompressionError, zlib};
+use compression_bench::{DecompressionError, zlib};
 
 #[test]
 fn compress_writes_valid_zlib_header_stored_deflate_and_adler32() {

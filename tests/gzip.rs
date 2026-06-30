@@ -1,4 +1,4 @@
-use charm_stream_compression::{DecompressionError, gzip};
+use compression_bench::{DecompressionError, gzip};
 
 #[test]
 fn compress_writes_valid_gzip_header_stored_deflate_crc32_and_size() {

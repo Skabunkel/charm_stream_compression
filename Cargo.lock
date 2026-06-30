@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "charm_stream_compression"
+name = "compression_bench"
 version = "0.1.0"
 
 [[patch.unused]]

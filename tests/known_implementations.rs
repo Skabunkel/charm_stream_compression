@@ -1,4 +1,4 @@
-use charm_stream_compression::{
+use compression_bench::{
     compress_deflate, compress_gzip, compress_zlib, decompress_deflate, decompress_gzip,
     decompress_zlib,
 };
