@@ -72,7 +72,7 @@ fn raw_deflate_compression_matches_python_fixture_bytes() {
     for fixture in FIXTURES {
         let mut compressed = Vec::new();
 
-        compress_deflate(fixture.plain, &mut compressed).unwrap();
+        compress_deflate(fixture.plain, &mut compressed, 6).unwrap();
 
         assert_eq!(compressed, fixture.deflate);
     }
@@ -83,7 +83,7 @@ fn zlib_compression_matches_python_fixture_bytes() {
     for fixture in FIXTURES {
         let mut compressed = Vec::new();
 
-        compress_zlib(fixture.plain, &mut compressed).unwrap();
+        compress_zlib(fixture.plain, &mut compressed, 6).unwrap();
 
         assert_eq!(compressed, fixture.zlib);
     }
@@ -94,7 +94,7 @@ fn gzip_compression_matches_python_fixture_bytes() {
     for fixture in FIXTURES {
         let mut compressed = Vec::new();
 
-        compress_gzip(fixture.plain, &mut compressed).unwrap();
+        compress_gzip(fixture.plain, &mut compressed, 6).unwrap();
 
         assert_eq!(compressed, fixture.gzip);
     }

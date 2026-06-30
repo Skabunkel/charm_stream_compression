@@ -2,21 +2,26 @@ use crate::deflate;
 use crate::shared::{crc32, read_u16_le, skip_c_string};
 use crate::{CompressionError, DecompressionError};
 
-/// Compresses `input` as an RFC 1952 gzip stream into `output`.
+/// Compresses `input` as an RFC 1952 gzip stream into `output` using `level`.
 ///
-/// The output buffer is cleared before writing. On failure, it is cleared again before the error is
-/// returned. The input slice is never modified.
+/// `level` must be in `0..=9`, matching gzip/zlib's public compression-level range. The output
+/// buffer is cleared before writing. On failure, it is cleared again before the error is returned.
+/// The input slice is never modified.
 ///
-/// The gzip payload is encoded as stored raw DEFLATE blocks and followed by CRC-32 and ISIZE
-/// trailer fields.
+/// The gzip payload is encoded as raw DEFLATE and followed by CRC-32 and ISIZE trailer fields.
 ///
 /// # Errors
 ///
-/// Returns [`CompressionError::OutputTooLarge`] if the destination buffer cannot reserve enough
-/// space for the gzip header, DEFLATE payload, and trailer.
-pub fn compress_gzip(input: &[u8], output: &mut Vec<u8>) -> Result<(), CompressionError> {
+/// Returns [`CompressionError::InvalidData`] if `level > 9`. Returns
+/// [`CompressionError::OutputTooLarge`] if the destination buffer cannot reserve enough space for
+/// the gzip header, DEFLATE payload, and trailer.
+pub fn compress_gzip(
+    input: &[u8],
+    output: &mut Vec<u8>,
+    level: u8,
+) -> Result<(), CompressionError> {
     output.clear();
-    if let Err(error) = compress_inner(input, output) {
+    if let Err(error) = compress_inner(input, output, level) {
         output.clear();
         return Err(error);
     }
@@ -44,15 +49,31 @@ pub fn decompress_gzip(input: &[u8], output: &mut Vec<u8>) -> Result<(), Decompr
     Ok(())
 }
 
-fn compress_inner(input: &[u8], output: &mut Vec<u8>) -> Result<(), CompressionError> {
+fn compress_inner(input: &[u8], output: &mut Vec<u8>, level: u8) -> Result<(), CompressionError> {
+    let mut payload = Vec::new();
+    deflate::compress_deflate(input, &mut payload, level)?;
     output
-        .try_reserve(input.len().saturating_add(18))
+        .try_reserve(
+            10usize
+                .checked_add(payload.len())
+                .and_then(|n| n.checked_add(8))
+                .ok_or(CompressionError::OutputTooLarge)?,
+        )
         .map_err(|_| CompressionError::OutputTooLarge)?;
-    output.extend_from_slice(&[0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 255]);
-    deflate::compress_stored(input, output)?;
+    output.extend_from_slice(&[0x1f, 0x8b, 8, 0, 0, 0, 0, 0, gzip_xfl(level)?, 255]);
+    output.extend_from_slice(&payload);
     output.extend_from_slice(&crc32(input).to_le_bytes());
     output.extend_from_slice(&(input.len() as u32).to_le_bytes());
     Ok(())
+}
+
+fn gzip_xfl(level: u8) -> Result<u8, CompressionError> {
+    match level {
+        0 | 1 => Ok(4),
+        2..=8 => Ok(0),
+        9 => Ok(2),
+        _ => Err(CompressionError::InvalidData),
+    }
 }
 
 fn decompress_inner(input: &[u8], output: &mut Vec<u8>) -> Result<(), DecompressionError> {

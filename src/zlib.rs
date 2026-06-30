@@ -2,20 +2,26 @@ use crate::deflate;
 use crate::shared::adler32;
 use crate::{CompressionError, DecompressionError};
 
-/// Compresses `input` as an RFC 1950 zlib stream into `output`.
+/// Compresses `input` as an RFC 1950 zlib stream into `output` using `level`.
 ///
-/// The output buffer is cleared before writing. On failure, it is cleared again before the error is
-/// returned. The input slice is never modified.
+/// `level` must be in `0..=9`, matching zlib's public compression-level range. The output buffer
+/// is cleared before writing. On failure, it is cleared again before the error is returned. The
+/// input slice is never modified.
 ///
-/// The zlib payload is encoded as stored raw DEFLATE blocks and followed by an Adler-32 checksum.
+/// The zlib payload is encoded as raw DEFLATE and followed by an Adler-32 checksum.
 ///
 /// # Errors
 ///
-/// Returns [`CompressionError::OutputTooLarge`] if the destination buffer cannot reserve enough
-/// space for the zlib header, DEFLATE payload, and trailer.
-pub fn compress_zlib(input: &[u8], output: &mut Vec<u8>) -> Result<(), CompressionError> {
+/// Returns [`CompressionError::InvalidData`] if `level > 9`. Returns
+/// [`CompressionError::OutputTooLarge`] if the destination buffer cannot reserve enough space for
+/// the zlib header, DEFLATE payload, and trailer.
+pub fn compress_zlib(
+    input: &[u8],
+    output: &mut Vec<u8>,
+    level: u8,
+) -> Result<(), CompressionError> {
     output.clear();
-    if let Err(error) = compress_inner(input, output) {
+    if let Err(error) = compress_inner(input, output, level) {
         output.clear();
         return Err(error);
     }
@@ -43,14 +49,35 @@ pub fn decompress_zlib(input: &[u8], output: &mut Vec<u8>) -> Result<(), Decompr
     Ok(())
 }
 
-fn compress_inner(input: &[u8], output: &mut Vec<u8>) -> Result<(), CompressionError> {
+fn compress_inner(input: &[u8], output: &mut Vec<u8>, level: u8) -> Result<(), CompressionError> {
+    let header = zlib_header(level)?;
+    let mut payload = Vec::new();
+    deflate::compress_deflate(input, &mut payload, level)?;
     output
-        .try_reserve(input.len().saturating_add(10))
+        .try_reserve(
+            2usize
+                .checked_add(payload.len())
+                .and_then(|n| n.checked_add(4))
+                .ok_or(CompressionError::OutputTooLarge)?,
+        )
         .map_err(|_| CompressionError::OutputTooLarge)?;
-    output.extend_from_slice(&[0x78, 0x01]);
-    deflate::compress_stored(input, output)?;
+    output.extend_from_slice(&header);
+    output.extend_from_slice(&payload);
     output.extend_from_slice(&adler32(input).to_be_bytes());
     Ok(())
+}
+
+fn zlib_header(level: u8) -> Result<[u8; 2], CompressionError> {
+    if level > 9 {
+        return Err(CompressionError::InvalidData);
+    }
+    let flg = match level {
+        0 | 1 => 0x01,
+        2..=5 => 0x5e,
+        6 => 0x9c,
+        _ => 0xda,
+    };
+    Ok([0x78, flg])
 }
 
 fn decompress_inner(input: &[u8], output: &mut Vec<u8>) -> Result<(), DecompressionError> {

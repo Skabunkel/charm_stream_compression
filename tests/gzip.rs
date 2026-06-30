@@ -5,13 +5,13 @@ fn compress_writes_valid_gzip_header_stored_deflate_crc32_and_size() {
     let mut input = b"hello".to_vec();
     let mut compressed = Vec::new();
 
-    gzip::compress_gzip(&mut input, &mut compressed).unwrap();
+    gzip::compress_gzip(&mut input, &mut compressed, 0).unwrap();
 
     assert_eq!(input, b"hello");
     assert_eq!(
         compressed,
         vec![
-            0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 255, 1, 5, 0, 250, 255, b'h', b'e', b'l', b'l', b'o',
+            0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 4, 255, 1, 5, 0, 250, 255, b'h', b'e', b'l', b'l', b'o',
             0x86, 0xa6, 0x10, 0x36, 5, 0, 0, 0,
         ]
     );
@@ -24,7 +24,7 @@ fn compression_round_trip_uses_caller_buffers() {
     let mut compressed = Vec::new();
     let mut output = Vec::new();
 
-    gzip::compress_gzip(&mut input, &mut compressed).unwrap();
+    gzip::compress_gzip(&mut input, &mut compressed, 0).unwrap();
     gzip::decompress_gzip(&mut compressed, &mut output).unwrap();
 
     assert_eq!(input, original);

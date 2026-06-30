@@ -21,20 +21,31 @@ const CL_ORDER: [usize; 19] = [
 ];
 const STORED_BLOCK_LIMIT: usize = u16::MAX as usize;
 
-/// Compresses `input` as a raw DEFLATE stream into `output`.
+/// Compresses `input` as a raw DEFLATE stream into `output` using `level`.
 ///
-/// The output buffer is cleared before writing. On failure, it is cleared again before the error is
-/// returned. The input slice is never modified.
+/// `level` must be in `0..=9`, matching zlib's public compression-level range. The output buffer
+/// is cleared before writing. On failure, it is cleared again before the error is returned. The
+/// input slice is never modified.
 ///
-/// This encoder emits standards-compliant stored DEFLATE blocks. It prioritizes correctness,
-/// deterministic output, and zero dependencies over compression ratio.
+/// The current pure-Rust encoder emits standards-compliant stored DEFLATE blocks for every valid
+/// level. The level is validated now so higher-compression modes can be implemented without another
+/// API break.
 ///
 /// # Errors
 ///
-/// Returns [`CompressionError::OutputTooLarge`] if the destination buffer cannot reserve enough
-/// space for the stored blocks.
-pub fn compress_deflate(input: &[u8], output: &mut Vec<u8>) -> Result<(), CompressionError> {
+/// Returns [`CompressionError::InvalidData`] if `level > 9`. Returns
+/// [`CompressionError::OutputTooLarge`] if the destination buffer cannot reserve enough space for
+/// the stored blocks.
+pub fn compress_deflate(
+    input: &[u8],
+    output: &mut Vec<u8>,
+    level: u8,
+) -> Result<(), CompressionError> {
     output.clear();
+    if level > 9 {
+        output.clear();
+        return Err(CompressionError::InvalidData);
+    }
     if let Err(error) = compress_stored(input, output) {
         output.clear();
         return Err(error);

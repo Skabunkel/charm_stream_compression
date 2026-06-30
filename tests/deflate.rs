@@ -5,7 +5,7 @@ fn compress_empty_as_single_final_stored_block() {
     let mut input = Vec::new();
     let mut compressed = vec![0xaa];
 
-    deflate::compress_deflate(&mut input, &mut compressed).unwrap();
+    deflate::compress_deflate(&mut input, &mut compressed, 0).unwrap();
 
     assert!(input.is_empty());
     assert_eq!(compressed, vec![1, 0, 0, 255, 255]);
@@ -16,7 +16,7 @@ fn compress_hello_as_stored_block_and_decompress_it() {
     let mut input = b"hello".to_vec();
     let mut compressed = Vec::new();
 
-    deflate::compress_deflate(&mut input, &mut compressed).unwrap();
+    deflate::compress_deflate(&mut input, &mut compressed, 0).unwrap();
 
     assert_eq!(input, b"hello");
     assert_eq!(
@@ -34,7 +34,7 @@ fn compress_splits_stored_blocks_at_u16_limit() {
     let mut input = vec![b'a'; 65_536];
     let mut compressed = Vec::new();
 
-    deflate::compress_deflate(&mut input, &mut compressed).unwrap();
+    deflate::compress_deflate(&mut input, &mut compressed, 0).unwrap();
 
     assert_eq!(&compressed[..5], &[0, 255, 255, 0, 0]);
     assert_eq!(compressed[65_540], 1);

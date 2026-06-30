@@ -10,7 +10,7 @@ fn top_level_deflate_wrappers_round_trip_without_touching_input() {
     let mut compressed = Vec::new();
     let mut output = Vec::new();
 
-    compress_deflate(&mut input, &mut compressed).unwrap();
+    compress_deflate(&mut input, &mut compressed, 6).unwrap();
     decompress_deflate(&mut compressed, &mut output).unwrap();
 
     assert_eq!(input, original);
@@ -24,7 +24,7 @@ fn top_level_zlib_wrappers_round_trip_without_touching_input() {
     let mut compressed = Vec::new();
     let mut output = Vec::new();
 
-    compress_zlib(&mut input, &mut compressed).unwrap();
+    compress_zlib(&mut input, &mut compressed, 6).unwrap();
     decompress_zlib(&mut compressed, &mut output).unwrap();
 
     assert_eq!(input, original);
@@ -38,7 +38,7 @@ fn top_level_gzip_wrappers_round_trip_without_touching_input() {
     let mut compressed = Vec::new();
     let mut output = Vec::new();
 
-    compress_gzip(&mut input, &mut compressed).unwrap();
+    compress_gzip(&mut input, &mut compressed, 6).unwrap();
     decompress_gzip(&mut compressed, &mut output).unwrap();
 
     assert_eq!(input, original);

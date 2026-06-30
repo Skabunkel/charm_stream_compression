@@ -45,7 +45,7 @@ mod proofs {
         let mut compressed = Vec::new();
         let mut output = Vec::new();
 
-        compress_deflate(&input, &mut compressed).unwrap();
+        compress_deflate(&input, &mut compressed, 6).unwrap();
         decompress_deflate(&compressed, &mut output).unwrap();
 
         assert_eq!(output.as_slice(), input.as_slice());
@@ -56,7 +56,7 @@ mod proofs {
         let mut compressed = Vec::new();
         let mut output = Vec::new();
 
-        compress_zlib(&input, &mut compressed).unwrap();
+        compress_zlib(&input, &mut compressed, 6).unwrap();
         decompress_zlib(&compressed, &mut output).unwrap();
 
         assert_eq!(output.as_slice(), input.as_slice());
@@ -67,7 +67,7 @@ mod proofs {
         let mut compressed = Vec::new();
         let mut output = Vec::new();
 
-        compress_gzip(&input, &mut compressed).unwrap();
+        compress_gzip(&input, &mut compressed, 6).unwrap();
         decompress_gzip(&compressed, &mut output).unwrap();
 
         assert_eq!(output.as_slice(), input.as_slice());

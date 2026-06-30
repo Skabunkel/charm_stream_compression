@@ -5,7 +5,7 @@ fn compress_writes_valid_zlib_header_stored_deflate_and_adler32() {
     let mut input = b"hello".to_vec();
     let mut compressed = Vec::new();
 
-    zlib::compress_zlib(&mut input, &mut compressed).unwrap();
+    zlib::compress_zlib(&mut input, &mut compressed, 0).unwrap();
 
     assert_eq!(input, b"hello");
     assert_eq!(
@@ -23,7 +23,7 @@ fn compression_round_trip_uses_caller_buffers() {
     let mut compressed = Vec::new();
     let mut output = Vec::new();
 
-    zlib::compress_zlib(&mut input, &mut compressed).unwrap();
+    zlib::compress_zlib(&mut input, &mut compressed, 0).unwrap();
     zlib::decompress_zlib(&mut compressed, &mut output).unwrap();
 
     assert_eq!(input, original);
